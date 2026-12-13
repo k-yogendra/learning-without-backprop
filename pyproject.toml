@@ -1,0 +1,51 @@
+[project]
+name = "nobackprop"
+version = "0.1.0"
+description = "Forward-Forward and NoProp from scratch in PyTorch, compared with backprop on MNIST"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Yogendra Kumar" }]
+keywords = ["forward-forward", "noprop", "local learning", "backpropagation", "pytorch"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "torch>=2.2",
+    "torchvision>=0.17",
+]
+
+[project.scripts]
+nobackprop = "nobackprop.cli:main"
+
+[project.urls]
+Repository = "https://github.com/k-yogendra/learning-without-backprop"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nobackprop"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

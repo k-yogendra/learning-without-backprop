@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded data
+/data/
+
+# Editors and OS
+.DS_Store
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Secrets
+.env
